@@ -153,7 +153,7 @@ jobs:
   shop-example:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Pick the docuconf-go ref
         id: dcref
         env:
@@ -164,22 +164,22 @@ jobs:
           elif [ -n "$INPUT_REF" ]; then echo "ref=$INPUT_REF" >> "$GITHUB_OUTPUT"
           else echo "ref=$(tr -d '[:space:]' < .github/docuconf-go.ref)" >> "$GITHUB_OUTPUT"; fi
       - name: Check out docuconf-go
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: docuconf/docuconf-go
           path: docuconf-go
           ref: ${{ steps.dcref.outputs.ref }}
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
       # docuconf-go's cmd/docuconf, built below for the docs check, needs Go 1.26.
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: "1.26"
           cache: false
       - run: go install cuelang.org/go/cmd/cue@v0.17.1
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       # The test matrix (ShopTest), then the app the smoke test runs.
       - name: Test and build
         run: ./gradlew :shop:test :shop:installDist --stacktrace
