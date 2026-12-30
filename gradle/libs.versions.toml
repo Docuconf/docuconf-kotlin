@@ -1,11 +1,11 @@
 [versions]
 kotlin = "2.2.21"
 hoplite = "3.0.0"
-junit = "5.11.4"
-mavenPublish = "0.34.0"
-bouncycastle = "1.86"
+junit = "6.1.3"
+mavenPublish = "0.35.0"
+bouncycastle = "1.87"
 ktor = "3.3.1"
-dokka = "2.0.0"
+dokka = "2.3.1"
 
 [libraries]
 hoplite-core = { module = "com.sksamuel.hoplite:hoplite-core", version.ref = "hoplite" }
